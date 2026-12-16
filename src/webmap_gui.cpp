@@ -1,5 +1,5 @@
 #include "webmap_version.h"
-#include "../../src/pluginapi/swplugin_gui.h"
+#include "swplugin_gui.h"
 #include "webmap_gui_logic.h"
 #include <commctrl.h>
 #include <cstddef>

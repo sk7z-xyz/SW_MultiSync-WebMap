@@ -8,8 +8,8 @@
 #include <cstring>
 #include <string>
 #include <vector>
-#include "../../src/pluginapi/swplugin_gui.h"
-#include "../../plugins/webmap/webmap_gui_logic.h"
+#include "swplugin_gui.h"
+#include "webmap_gui_logic.h"
 #include "test_desktop.h"
 #include <iostream>
 

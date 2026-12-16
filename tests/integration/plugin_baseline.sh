@@ -1,12 +1,14 @@
 #!/bin/sh
 # Runs test_addon / test_relay18 over the reference captures with --dump, into OUT.
+# Superseded by tests/integration/run.bat (which also checks exit codes and the hash of every case).
+# Kept as the record of the original procedure; test_addon needs --ini-dir (a folder that does not exist).
 # Usage: sh tools/rectest/plugin_baseline.sh [OUT] [TEST_ADDON_EXE] [TEST_RELAY18_EXE]
 OUT=${1:-build/baseline}; TA=${2:-build/test_addon.exe}; TR=${3:-build/test_relay18.exe}
 C=build/captures
 A211=$C/session_20261213_211258_679.swcap; A202=$C/session_20261213_202807.swcap
 A001=build/t18dense3/captures/session_20261213_001227_459.swcap
 mkdir -p "$OUT"
-ta() { name=$1; shift; "$TA" "$@" --dump "$OUT/addon_$name.dump" > "$OUT/addon_$name.txt" 2>&1; echo "addon_$name: $(tail -1 "$OUT/addon_$name.txt")"; }
+ta() { name=$1; shift; "$TA" "$@" --ini-dir "$OUT/cfg_missing" --dump "$OUT/addon_$name.dump" > "$OUT/addon_$name.txt" 2>&1; echo "addon_$name: $(tail -1 "$OUT/addon_$name.txt")"; }
 ta 211 "$A211"; ta 202 "$A202"; ta 001 "$A001"; ta 001_corrupt "$A001" --corrupt; ta 001_fl1 "$A001" --fl1
 ta 211_off "$A211" --off-at 210000; ta 202_off "$A202" --off-at 100000
 ta 211_stop "$A211" --stop-at 210000; ta 202_stop "$A202" --stop-at 100000

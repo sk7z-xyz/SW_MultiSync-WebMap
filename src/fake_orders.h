@@ -5,8 +5,8 @@
 #include <vector>
 #include <algorithm>
 #include <set>
-#include "fake_orders_api.h"
-#include "../../src/common/json.h"
+#include "webmap/fake_orders_api.h"
+#include "json.h"
 
 namespace webmap {
 

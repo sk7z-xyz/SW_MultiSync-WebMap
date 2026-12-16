@@ -5,7 +5,7 @@
 #include <limits>
 #include <cmath>
 #include <string>
-#include "../../src/common/json.h"
+#include "json.h"
 
 namespace webmap_gui {
 

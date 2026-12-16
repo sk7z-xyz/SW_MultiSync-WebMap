@@ -19,8 +19,8 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <algorithm>
-#include "../../src/pluginapi/swplugin.h"
-#include "../../src/common/json.h"
+#include "swplugin.h"
+#include "json.h"
 
 namespace webmap {
 

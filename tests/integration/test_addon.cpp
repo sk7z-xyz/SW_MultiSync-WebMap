@@ -26,7 +26,8 @@
 //   --corrupt : the synthetic addon positions are moved 20 m in x: the feed is used once K is known (the old vpos rule),
 //               then the matching must refuse it (vehicles go bad, the whole feed is refused, and nothing built from an
 //               addon pose is added after the refusal)
-// Build: cl /std:c++17 /O2 /EHsc /utf-8 /D_CRT_SECURE_NO_WARNINGS /Fe:build\test_addon.exe /Fo:build\ tools\rectest\test_addon.cpp
+// Build: tests\integration\run.bat (compiles this file with the WebMap sources of this repository and the headers of CORE_ROOT).
+// --ini-dir DIR: required; see ini_path() above.
 // Exit code: 0 = all checks pass, 2 = a check fails (printed), 1 = usage / I/O error.
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
@@ -41,12 +42,17 @@
 #include <set>
 #include <deque>
 #include <algorithm>
-#include "../../src/hook/pluginhost.h"
-#include "../../src/hook/relay18.h"
+#include "pluginhost.h"
+#include "relay18.h"
 
 extern "C" SwResult SWPLUGIN_CALL swplugin_init(const SwHostApi*, SwPluginApi*);
 
 namespace {
+
+// --ini-dir DIR (required): the config files are looked up under DIR\plugin_test_config_missing\ and that folder must not
+// exist, so the plug-ins start from their defaults. Nothing is read from or written to any other folder.
+std::wstring g_iniDir;
+std::wstring ini_path(const wchar_t* file) { return g_iniDir + L"\\plugin_test_config_missing\\" + file; }
 
 int g_fail = 0;
 void fail(const char* what) { g_fail++; printf("  FAIL: %s\n", what); }
@@ -171,13 +177,20 @@ bool load_fake_missile(pluginhost::Host& host, const char* path, DynamicPlugin& 
         if (dep.id == "webmap") { dep.resolved = true; dep.actualVersion = "1.2.0"; }
         meta.dependencies.push_back(std::move(dep));
     }
-    return host.load(meta, init, L"build\\r1\\plugin_test_config_missing\\fakemissile.ini") == SWPLUGIN_OK;
+    return host.load(meta, init, ini_path(L"fakemissile.ini").c_str()) == SWPLUGIN_OK;
 }
 
 } // namespace
 
 int main(int argc, char** argv) {
-    if (argc < 2) { printf("usage: test_addon <file.swcap> [--K n] [--fl1] [--corrupt] [--off-at T] [--stop-at T] [--badquat] [--other0] [--dump FILE] [--raw FILE] [--fake-missile DLL]\n"); return 1; }
+    if (argc < 2) { printf("usage: test_addon <file.swcap> --ini-dir DIR [--K n] [--fl1] [--corrupt] [--off-at T] [--stop-at T] [--badquat] [--other0] [--dump FILE] [--raw FILE] [--fake-missile DLL]\n"); return 1; }
+    for (int i = 2; i + 1 < argc; i++) {
+        if (!strcmp(argv[i], "--ini-dir")) { for (const char* s = argv[i + 1]; *s; s++) g_iniDir.push_back((wchar_t)(unsigned char)*s); }
+    }
+    if (g_iniDir.empty()) { printf("usage: --ini-dir DIR is required (a folder that must not exist)\n"); return 1; }
+    if (GetFileAttributesW((g_iniDir + L"\\plugin_test_config_missing").c_str()) != INVALID_FILE_ATTRIBUTES) {
+        printf("--ini-dir: %ls\\plugin_test_config_missing must not exist\n", g_iniDir.c_str()); return 1;
+    }
     uint32_t stopAt = 0; bool stopSeen = false; uint32_t stopTick = 0; uint64_t afterStop = 0; bool badquat = false; uint64_t emptyActive = 0;
     uint32_t K = 12345; bool fl1 = false, corrupt = false; uint32_t offAt = 0; bool other0 = false; bool offSeen = false; uint32_t offTick = 0; uint64_t afterOff = 0;
     const char* fakeMissilePath = nullptr;
@@ -313,7 +326,7 @@ int main(int argc, char** argv) {
     pluginhost::Metadata meta; meta.id = "webmap"; meta.name = "WebMap"; meta.versionText = "1.2.0";
     meta.version = { 1, 2, 0 }; meta.file = "webmap.dll"; meta.requiredMajor = SWPLUGIN_ABI_MAJOR;
     meta.requiredMinor = 0; meta.requiredCapabilities = SWPLUGIN_CAP_EXTERNAL;
-    if (host.load(meta, swplugin_init, L"build\\r1\\plugin_test_config_missing\\webmap.ini") != SWPLUGIN_OK) {
+    if (host.load(meta, swplugin_init, ini_path(L"webmap.ini").c_str()) != SWPLUGIN_OK) {
         printf("could not initialize the WebMap plugin\n"); return 2;
     }
     bool fakeMissileLoaded = false;

@@ -1,7 +1,7 @@
 #ifndef WEBMAP_FAKE_ORDERS_API_H_INCLUDED
 #define WEBMAP_FAKE_ORDERS_API_H_INCLUDED
 
-#include "../../src/pluginapi/swplugin.h"
+#include "swplugin.h"
 
 #define WM_FAKE_ALIAS       1u
 #define WM_FAKE_PARK        2u
