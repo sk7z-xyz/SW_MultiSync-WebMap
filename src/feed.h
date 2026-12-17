@@ -6,7 +6,7 @@
 // heavy-body pose of the msgType 18 stream against the addon track). The feed is used as soon as K is known; the matching
 // of native poses against the track only refuses it (see trusted() below): the whole feed stops while the vehicles that
 // disagreed lately are at least kRefuseVehicles and outnumber the vehicles that agreed. Per vehicle, 3 disagreeing native
-// poses in a row switch its addon feed off. Design: docs/progress/webmap-vpos.md (sections 1 to 3).
+// poses in a row switch its addon feed off.
 //
 // Holds no globals: the plug-in owns one State and talks to the host only through SwHostApi.
 #pragma once

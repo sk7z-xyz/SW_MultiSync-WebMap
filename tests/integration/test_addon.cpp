@@ -12,7 +12,7 @@
 // Checks: K found and equal to the injected K; trusted; entries added from addon-fed sources; walk / prefix / rewrite
 // violations of the edited frames (must be 0). Position error of the added entries against the near peer's poses (a
 // measure of the extrapolation, not of the matching: the addon is built from those same poses, so matching agrees by
-// construction; see docs/progress/webmap-vpos.md section 6).
+// construction).
 //
 // Usage: test_addon <file.swcap> [--K n] [--fl1] [--corrupt] [--off-at T] [--stop-at T] [--badquat] [--other0]
 //   --stop-at T: the Bridge stops: batches arriving at world tick >= T are not delivered. Once the addon poses are older than

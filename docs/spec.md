@@ -114,4 +114,3 @@ FakeMissile は、この表を使って WebMap が受理した束から命令を
 - 中継の元データにするかどうかは、本体の照合と信頼の判定で決まります。K が決まり、ゲームの位置と照合が取れた車両だけを使います。
 - Bridge が止まると、受け取れなくなった履歴は捨てられます（`addonStale`）。ゲームの位置に戻る履歴は `addonHandback` で数えます。
 - 更新の順番は、MultiSync の WebMap DLL（`plugins\webmap.dll`）、WebMapBridge、MapViewer の順に新しくします。戻すときは MapViewer から先に戻します。新しい MapViewer と古い DLL（または古い Bridge）を組み合わせると、無人機は「そのほか」（`addonOther`、既定 OFF）として扱われます。
-- 関連する検証の記録: `docs/webmap-vpos.md`（位置入力と中継）、`docs/webmap-drone-kind.md`（無人機の種類）。

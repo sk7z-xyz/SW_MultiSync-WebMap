@@ -4,7 +4,6 @@ SW_MultiSync（Stormworks 専用サーバーの同期改善 DLL）の連携プ�
 
 - 仕様: [docs/spec.md](docs/spec.md)（設定、IPC、診断値、命令の表、Bridge との関係）
 - 変更履歴: [CHANGELOG.md](CHANGELOG.md)（このリポジトリの製品版の項だけ）
-- 位置入力と中継の設計・検証: [docs/webmap-vpos.md](docs/webmap-vpos.md)、無人機の種類: [docs/webmap-drone-kind.md](docs/webmap-drone-kind.md)
 
 ## 本体との関係
 
@@ -41,11 +40,7 @@ src\include\webmap\          公開の命令の表 fake_orders_api.h（FakeMissi
 vendor\multisync\            本体の公開ヘッダーの写し（SOURCE.md 参照）
 tests\                       製品のテスト（画面、版の一致）
 tests\integration\           本体のソースを指定して動かす互換テスト
-docs\                        仕様と設計・検証の記録
+docs\                        仕様（spec.md）
 ```
 
 配布では、ビルドした `plugins\webmap.dll` をサーバーの `plugins\` に置きます。設定は `plugins\webmap.ini` に保存されます。
-
-## 旧パスの記録について
-
-`docs\` の過去の記録には、本体のリポジトリでの旧パス（`plugins\webmap\`、`tools\rectest\`、`docs\progress\`）が出てきます。それぞれ `src\`、`tests\`、`docs\` に移しています。記録の日付と当時の内容はそのまま残しています。
