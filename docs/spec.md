@@ -1,6 +1,6 @@
 # WebMap 仕様
 
-WebMap は SW_MultiSync（本体）のサーバー側プラグインです。WebMap アドオン（Bridge）から届く車両の位置を、本体の遠くの車両の中継（relay）の元データとして使います。同時に、FakeMissile が使う命令の表 `webmap.fake_orders` を提供します。この文書は、本体 `SW_MultiSync` の c9ab2fa 時点の記述（`plugin-api.md` の WebMap 節、`ipc-protocol.md` の `addon.poses`・`addon.kinds`・`status`、`CHANGELOG.md` の WebMap の項）と、このリポジトリのコードを照らし合わせて集めたものです。食い違いがあるときはコードを正とします。
+WebMap は SW_MultiSync（本体）のサーバー側プラグインです。WebMap アドオン（Bridge）から届く車両の位置を、本体の遠くの車両の中継（relay）の元データとして使います。同時に、FakeMissile が使う命令の表 `webmap.fake_orders` を提供します。この文書は、本体 `SW_MultiSync` の 1208c0b 時点の記述（`plugin-api.md` の WebMap 節、`ipc-protocol.md` の `addon.poses`・`addon.kinds`・`status`、`CHANGELOG.md` の WebMap の項）と、このリポジトリのコードを照らし合わせて集めたものです。食い違いがあるときはコードを正とします。
 
 ## 1. 概要と依存
 

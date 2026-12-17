@@ -3,9 +3,9 @@
 WebMap の製品ソースは、本体（SW_MultiSync）の公開ヘッダーを次の写しでコンパイルする。写しは本体からバイト単位で同じ内容を取り出したもので、手で編集しない。
 
 - 元のリポジトリ: SW_MultiSync（本体）。ブランチ feat/plugin-split
-- 元のコミット: 8f2eb2b04499ae483b78ecba3875f91c5b0136a5（短縮 8f2eb2b）
+- 元のコミット: a30f76714976cce84d5c7bef153f483e2e79a5f8（短縮 a30f767）
 - ABI の版: サーバー ABI 1.1（`SWPLUGIN_ABI_MAJOR` 1、`SWPLUGIN_ABI_MINOR` 1）、GUI ABI 1.0（`SWPLUGIN_GUI_ABI_MAJOR` 1、`SWPLUGIN_GUI_ABI_MINOR` 0）
-- 取り出し方: `git -C <本体> show 8f2eb2b:<元のパス> > <この場所>`（改行は LF のまま）
+- 取り出し方: `git -C <本体> show a30f767:<元のパス> > <この場所>`（改行は LF のまま）
 
 | この場所 | 元のパス（本体） | SHA-256 |
 |---|---|---|
