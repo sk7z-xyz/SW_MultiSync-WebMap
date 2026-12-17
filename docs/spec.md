@@ -17,7 +17,7 @@ WebMap は SW_MultiSync（本体）のサーバー側プラグインです。Web
 
 標準配布の ZIP には WebMap の DLL は含まれません。使うときは `plugins\webmap.dll` を置き、GUI の実行ファイルの `plugins\` にも同じ版を置きます（GUI がサーバーと同じ版の画面 DLL だけを使うため）。
 
-このリポジトリのビルドは `build.bat`（出力 `build\plugins\webmap.dll`）、製品テストは `test.bat` です。本体との互換テストは `tests\integration\run.bat` です（README を参照）。
+このリポジトリのビルドは `build.bat`（出力 `build\plugins\webmap.dll`）、製品テストは `test.bat` です。本体との互換テストは `tests\integration\run.bat` です（README を参照）。その中で、本体の `swhook.dll` に読み込ませた WebMap の設定の検査 W1〜W5（`tests\integration\test_webmap_config.cpp`）も動きます。W1〜W4 は既定値・設定の一覧・`addon.poses`・`status` の診断、W5 は `plugins\webmap.ini` の `addonDrone = 0` の読み書きと既定値の戻しを見ます。
 
 ## 2. 設定
 

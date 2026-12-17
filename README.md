@@ -31,6 +31,8 @@ tests\integration\run.bat build\integration-run
 
 `run.bat` は、このリポジトリの WebMap のソースを本体のヘッダーでビルドし、本体の `tools\rectest\test_relay18.cpp` もビルドして、基準の 19 件を動かします。出力の SHA-256 を `tests\integration\plugin_baseline.sha256` と比べます。`addon_001*` の 3 件は、基準のキャプチャがないため SKIP になります。ほかの件でキャプチャがなければ失敗です。結果は `build\integration-run\status.txt` と `dump\` に出ます。出力先は新しいフォルダーにしてください（既存の場合は止まります）。
 
+続けて、本体の `src\hook\dllmain.cpp` から `swhook.dll` を作り（出力先の中だけ。本体の `build\` は使いません）、`build.bat` で作り直したこのリポジトリの `build\plugins\webmap.dll` を読み込ませて、WebMap の設定の検査 W1〜W5（`tests\integration\test_webmap_config.cpp`）を動かします。ケースごとのフォルダーは出力先の `webmap\` の下に、結果は `webmap\legacy.txt` と `webmap\drone_zero.txt` に出ます。使うポートは 28431 と 28432 です（28400〜28499 の中。28215 には接続しません）。
+
 ## 置き場所
 
 ```
