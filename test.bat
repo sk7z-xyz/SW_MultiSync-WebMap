@@ -7,6 +7,7 @@ set "OUT=%ROOT%build\tests"
 set "DLL=%ROOT%build\plugins\webmap.dll"
 set "VS=C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools"
 if not exist "%VS%\VC\Auxiliary\Build\vcvars64.bat" set "VS=C:\Program Files\Microsoft Visual Studio\2022\Community"
+if not exist "%VS%\VC\Auxiliary\Build\vcvars64.bat" for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VS=%%I"
 if not exist "%VS%\VC\Auxiliary\Build\vcvars64.bat" (echo MSVC x64 not found. Edit VS in test.bat & exit /b 1)
 call "%VS%\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
 if errorlevel 1 (echo vcvars64 failed & exit /b 1)

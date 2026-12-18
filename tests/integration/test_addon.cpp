@@ -174,7 +174,7 @@ bool load_fake_missile(pluginhost::Host& host, const char* path, DynamicPlugin& 
         pluginhost::Dependency dep; dep.id = plugin_text(input.id);
         dep.minimum = { input.minimum_version.major, input.minimum_version.minor, input.minimum_version.patch };
         dep.optional = (input.flags & SWPLUGIN_DEP_OPTIONAL) != 0;
-        if (dep.id == "webmap") { dep.resolved = true; dep.actualVersion = "1.2.0"; }
+        if (dep.id == "webmap") { dep.resolved = true; dep.actualVersion = "1.0.0"; }
         meta.dependencies.push_back(std::move(dep));
     }
     return host.load(meta, init, ini_path(L"fakemissile.ini").c_str()) == SWPLUGIN_OK;
@@ -323,8 +323,8 @@ int main(int argc, char** argv) {
     DynamicPlugin fakeModule;
     relay18::State r;
     pluginhost::Host host(r);
-    pluginhost::Metadata meta; meta.id = "webmap"; meta.name = "WebMap"; meta.versionText = "1.2.0";
-    meta.version = { 1, 2, 0 }; meta.file = "webmap.dll"; meta.requiredMajor = SWPLUGIN_ABI_MAJOR;
+    pluginhost::Metadata meta; meta.id = "webmap"; meta.name = "WebMap"; meta.versionText = "1.0.0";
+    meta.version = { 1, 0, 0 }; meta.file = "webmap.dll"; meta.requiredMajor = SWPLUGIN_ABI_MAJOR;
     meta.requiredMinor = 0; meta.requiredCapabilities = SWPLUGIN_CAP_EXTERNAL;
     if (host.load(meta, swplugin_init, ini_path(L"webmap.ini").c_str()) != SWPLUGIN_OK) {
         printf("could not initialize the WebMap plugin\n"); return 2;

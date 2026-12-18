@@ -7,7 +7,7 @@ WebMap は SW_MultiSync（本体）のサーバー側プラグインです。Web
 | 項目 | 内容 |
 |---|---|
 | プラグイン ID | `webmap` |
-| 製品版 | 1.2.0（`src/webmap_version.h`。サーバー DLL と画面 DLL で major.minor の一致が必要。patch は違ってよい） |
+| 製品版 | 1.0.0（`src/webmap_version.h`。サーバー DLL と画面 DLL で major.minor の一致が必要。patch は違ってよい） |
 | サーバー ABI | 本体のサーバー ABI は 1.1。WebMap は ABI の major 1、minor 0 以上と、`SWPLUGIN_CAP_EXTERNAL`（外部姿勢の API）を要求する |
 | GUI ABI | 1.0（画面入口 `swplugin_gui_init`） |
 | 提供する表 | `webmap.fake_orders` 1.0.0（`src/include/webmap/fake_orders_api.h`） |

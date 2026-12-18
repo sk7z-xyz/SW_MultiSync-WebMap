@@ -1,6 +1,6 @@
 # SW_MultiSync-WebMap
 
-SW_MultiSync（Stormworks 専用サーバーの同期改善 DLL）の連携プラグイン **WebMap** のリポジトリです。WebMap アドオン（Bridge）から届く車両の位置を本体の中継に渡し、FakeMissile が使う命令の表 `webmap.fake_orders` を提供します。製品版は 1.2.0、ID は `webmap` です。
+SW_MultiSync（Stormworks 専用サーバーの同期改善 DLL）の連携プラグイン **WebMap** のリポジトリです。WebMap アドオン（Bridge）から届く車両の位置を本体の中継に渡し、FakeMissile が使う命令の表 `webmap.fake_orders` を提供します。製品版は 1.0.0、ID は `webmap` です。
 
 - 仕様: [docs/spec.md](docs/spec.md)（設定、IPC、診断値、命令の表、Bridge との関係）
 - 変更履歴: [CHANGELOG.md](CHANGELOG.md)（このリポジトリの製品版の項だけ）
